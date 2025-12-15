@@ -6,36 +6,24 @@ body {
   text-align: center;
 }
 
-.center {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100vh;
-}
-
-.box input, button {
-  display: block;
-  margin: 10px auto;
-  padding: 10px;
-  width: 250px;
-  font-size: 16px;
-}
-
-button {
-  background: orange;
-  border: none;
-  cursor: pointer;
+h1 {
+  color: orange;
 }
 
 #hud {
   display: flex;
   justify-content: space-around;
   font-size: 20px;
+  margin-bottom: 5px;
+}
+
+#controls {
+  margin: 10px;
 }
 
 #game {
-  height: 75vh;
-  background: linear-gradient(#001, #002);
+  height: 70vh;
+  background: linear-gradient(#000814, #001d3d);
   position: relative;
   overflow: hidden;
 }
@@ -50,12 +38,23 @@ button {
 
 .balloon {
   position: absolute;
-  width: 110px;
-  height: 65px;
-  background: radial-gradient(circle, pink, red);
+  width: 150px;
+  height: 80px;
+  background: radial-gradient(circle, #ffb3c6, #ff006e);
   border-radius: 50%;
+  font-size: 22px;
   font-weight: bold;
+  color: #000;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 10px black;
+}
+
+#answer {
+  width: 300px;
+  padding: 12px;
+  font-size: 18px;
+  margin: 10px;
 }
