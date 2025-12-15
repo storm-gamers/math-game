@@ -2,25 +2,29 @@ const game = document.getElementById("game");
 const input = document.getElementById("answer");
 const scoreBox = document.getElementById("score");
 const livesBox = document.getElementById("lives");
+const speedControl = document.getElementById("speedControl");
 
 const pop = document.getElementById("pop");
 const wrong = document.getElementById("wrong");
 const gameover = document.getElementById("gameover");
 
-document.getElementById("player").innerText =
-  "Warrior: " + localStorage.getItem("player");
+const player = localStorage.getItem("player") || "Warrior";
+document.getElementById("player").innerText = "Warrior: " + player;
 
 let score = 0;
 let lives = 3;
-let speed = 1.6;
+let speed = Number(speedControl.value);
 let balloon = null;
 
-function jeeQuestion() {
-  let type = Math.floor(Math.random() * 4);
+speedControl.oninput = () => speed = Number(speedControl.value);
 
-  let a = Math.floor(Math.random() * 30) + 10;
-  let b = Math.floor(Math.random() * 20) + 5;
-  let c = Math.floor(Math.random() * 10) + 2;
+// JEE-LEVEL (mental math, no calculator nonsense)
+function jeeQuestion() {
+  let type = Math.floor(Math.random() * 5);
+
+  let a = Math.floor(Math.random() * 40) + 20;
+  let b = Math.floor(Math.random() * 30) + 10;
+  let c = Math.floor(Math.random() * 15) + 5;
 
   if (type === 0)
     return { q: `${a} × ${b} − ${c}`, a: a * b - c };
@@ -31,7 +35,10 @@ function jeeQuestion() {
   if (type === 2)
     return { q: `(${a} + ${b}) × ${c}`, a: (a + b) * c };
 
-  return { q: `${a * b} ÷ ${b} + ${c}`, a: a + c };
+  if (type === 3)
+    return { q: `${a * b} ÷ ${b} + ${c}`, a: a + c };
+
+  return { q: `${a} × (${b} − ${c})`, a: a * (b - c) };
 }
 
 function spawn() {
@@ -39,10 +46,10 @@ function spawn() {
   const el = document.createElement("div");
   el.className = "balloon";
   el.innerText = Q.q;
-  el.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  el.style.left = Math.random() * (window.innerWidth - 160) + "px";
 
   game.appendChild(el);
-  let y = -70;
+  let y = -90;
 
   let fall = setInterval(() => {
     y += speed;
@@ -53,7 +60,7 @@ function spawn() {
       game.removeChild(el);
       loseLife();
     }
-  }, 20);
+  }, 25);
 
   balloon = { el, ans: Q.a, fall };
 }
@@ -73,7 +80,7 @@ function loseLife() {
 
 function saveScore() {
   let board = JSON.parse(localStorage.getItem("board")) || [];
-  board.push({ name: localStorage.getItem("player"), score });
+  board.push({ name: player, score });
   board.sort((a, b) => b.score - a.score);
   localStorage.setItem("board", JSON.stringify(board.slice(0, 5)));
 }
@@ -84,14 +91,16 @@ input.addEventListener("keydown", e => {
       clearInterval(balloon.fall);
       game.removeChild(balloon.el);
       pop.play();
+
       score++;
       scoreBox.innerText = "Score: " + score;
       input.value = "";
 
-      if (score % 4 === 0) speed += 0.4;
       spawn();
     }
   }
 });
 
 spawn();
+
+   
